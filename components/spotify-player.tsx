@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 interface NowPlaying {
@@ -85,16 +86,18 @@ export function SpotifyPlayer() {
       rel="noopener noreferrer"
       className="group block mt-8"
     >
-      <div className="flex gap-4 p-4 rounded-lg border border-border hover:border-muted-foreground/50 transition-all duration-300 hover:shadow-sm bg-card/50">
+      <div className="flex gap-4 p-4 items-center rounded-lg border border-border hover:border-muted-foreground/50 transition-all duration-300 hover:shadow-sm bg-card/50">
         {nowPlaying.albumImageUrl && (
           <div className="w-16 h-16 rounded shrink-0 overflow-hidden">
-            <img
+            <Image
               src={
                 nowPlaying.albumImageUrl ||
                 "/placeholder.svg?height=64&width=64&query=album-art"
               }
               alt="Album Art"
               className="w-full h-full object-cover"
+              width={15}
+              height={15}
             />
           </div>
         )}
@@ -117,15 +120,15 @@ export function SpotifyPlayer() {
           ) : null}
         </div>
 
-        <div className="flex items-center justify-center w-8 h-8 flex-shrink-0">
+        <div className="flex items-center justify-center w-8 h-8 shrink-0">
           {playerState === "PLAY" ? (
             <div className="flex gap-0.5 items-end h-4">
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="w-0.5 bg-foreground rounded-full animate-pulse"
+                  className="w-1 bg-foreground rounded-full animate-pulse"
                   style={{
-                    height: `${20 + i * 10}%`,
+                    height: `${40 + i * 10}%`,
                     animationDelay: `${i * 0.1}s`,
                   }}
                 />

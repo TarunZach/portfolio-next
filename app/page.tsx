@@ -37,10 +37,6 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  const toggleTheme = () => {
-    setIsDark(!isDark);
-  };
-
   return (
     <div className="min-h-screen bg-background text-foreground relative">
       <nav className="fixed left-8 top-1/2 -translate-y-1/2 z-10 hidden lg:block">
@@ -67,7 +63,9 @@ export default function Home() {
       <main className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-16">
         <header
           id="intro"
-          ref={(el) => (sectionsRef.current[0] = el)}
+          ref={(el) => {
+            sectionsRef.current[0] = el;
+          }}
           className="min-h-screen flex items-center opacity-0"
         >
           <div className="grid lg:grid-cols-5 gap-12 sm:gap-16 w-full">
@@ -163,7 +161,7 @@ export default function Home() {
                   company: "Allright (Kanzlei Chevalier)",
                   description:
                     "Contributing to engineering projects at a dynamic legal tech startup in Berlin.",
-                  tech: ["React", "Next.js", "TypeScript"],
+                  tech: ["Next.js", "TypeScript", "AWS", "Java", "Camunda"],
                 },
                 {
                   year: "2024",
@@ -171,7 +169,7 @@ export default function Home() {
                   company: "Freelance",
                   description:
                     "Designed and deployed a responsive real estate platform using Next.js with SEO best practices and lazy loading for performance.",
-                  tech: ["Next.js", "React", "Vercel"],
+                  tech: ["Next.js", "Vercel"],
                 },
                 {
                   year: "2023",
@@ -179,7 +177,7 @@ export default function Home() {
                   company: "Ink In Caps",
                   description:
                     "Developed an ElectronJS desktop app and 15+ reusable React components for an adult social media platform, improving scalability by 50%.",
-                  tech: ["React", "TypeScript", "ElectronJS"],
+                  tech: ["React", "TypeScript", "ElectronJS", "Next.js"],
                 },
                 {
                   year: "2022",
@@ -262,7 +260,9 @@ export default function Home() {
         >
           <div className="grid lg:grid-cols-2 gap-12 sm:gap-16">
             <div className="space-y-6 sm:space-y-8">
-              <h2 className="text-3xl sm:text-4xl font-light">Let's Connect</h2>
+              <h2 className="text-3xl sm:text-4xl font-light">
+                Let&apos;s Connect
+              </h2>
 
               <div className="space-y-6">
                 <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
@@ -294,36 +294,13 @@ export default function Home() {
                       />
                     </svg>
                   </SocialLink>
-
-                  <SocialLink
-                    href="tel:+4915510820398"
-                    label="Phone"
-                    className="text-foreground hover:text-muted-foreground"
-                  >
-                    <span className="text-base sm:text-lg">
-                      +49 155 10820398
-                    </span>
-                    <svg
-                      className="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M17 8l4 4m0 0l-4 4m4-4H3"
-                      />
-                    </svg>
-                  </SocialLink>
                 </div>
               </div>
             </div>
 
             <div className="space-y-6 sm:space-y-8">
               <div className="text-sm text-muted-foreground font-mono">
-                ELSEWHERE
+                LINKS
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -331,23 +308,23 @@ export default function Home() {
                   {
                     name: "GitHub",
                     handle: "TarunZach",
-                    url: "https://github.com",
+                    url: "https://github.com/TarunZach",
                   },
                   {
                     name: "LinkedIn",
                     handle: "Tarun Zacharias",
-                    url: "https://linkedin.com",
+                    url: "https://www.linkedin.com/in/tarun-zacharias2206/",
                   },
                   {
                     name: "Email",
                     handle: "tarunz.atwork@gmail.com",
                     url: "mailto:tarunz.atwork@gmail.com",
                   },
-                  {
-                    name: "Phone",
-                    handle: "+49 155 10820398",
-                    url: "tel:+4915510820398",
-                  },
+                  // {
+                  //   name: "Phone",
+                  //   handle: "+49 155 10820398",
+                  //   url: "tel:+4915510820398",
+                  // },
                 ].map((social) => (
                   <Link
                     key={social.name}
@@ -374,9 +351,6 @@ export default function Home() {
             <div className="space-y-2">
               <div className="text-sm text-muted-foreground">
                 © 2025 Tarun Zacharias Akkarakalam. All rights reserved.
-              </div>
-              <div className="text-xs text-muted-foreground">
-                Built with v0.dev
               </div>
             </div>
 
@@ -407,22 +381,6 @@ export default function Home() {
                     <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
                   </svg>
                 )}
-              </button>
-
-              <button className="group p-3 rounded-lg border border-border hover:border-muted-foreground/50 transition-all duration-300">
-                <svg
-                  className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors duration-300"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                  />
-                </svg>
               </button>
             </div>
           </div>
