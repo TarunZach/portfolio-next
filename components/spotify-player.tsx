@@ -135,11 +135,11 @@ export function SpotifyPlayer() {
               ))}
             </div>
           ) : playerState === "PAUSE" ? (
-            <span className="text-xs">⏸</span>
+            <span className="text-s">⏸</span>
           ) : playerState === "OFFLINE" ? (
-            <span className="text-xs">🎵</span>
+            <span className="text-s">🎵</span>
           ) : (
-            <span className="text-xs">❌</span>
+            <span className="text-s">❌</span>
           )}
         </div>
       </div>
