@@ -66,10 +66,10 @@ export default function Home() {
           ref={(el) => {
             sectionsRef.current[0] = el;
           }}
-          className="min-h-screen flex items-center opacity-0"
+          className="min-h-screen flex items-center opacity-0 min-w-0"
         >
-          <div className="grid lg:grid-cols-5 gap-12 sm:gap-16 w-full">
-            <div className="lg:col-span-3 space-y-6 sm:space-y-8">
+          <div className="grid lg:grid-cols-5 gap-12 sm:gap-16 w-full min-w-0">
+            <div className="lg:col-span-3 space-y-6 sm:space-y-8 min-w-0">
               <div className="space-y-3 sm:space-y-2">
                 <div className="text-sm text-muted-foreground font-mono tracking-wider">
                   PORTFOLIO / 2025
