@@ -45,7 +45,7 @@ export function SpotifyPlayer() {
 
       return data;
     } catch (error) {
-      console.error("[v0] Error fetching Spotify data:", error);
+      console.error("Error fetching Spotify data:", error);
       setPlayerState("ERROR");
       return null;
     }
