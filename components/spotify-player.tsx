@@ -80,69 +80,71 @@ export function SpotifyPlayer() {
   }
 
   return (
-    <a
-      href={nowPlaying.songUrl || "#"}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group block mt-8"
-    >
-      <div className="flex gap-4 p-4 items-center rounded-lg border border-border hover:border-muted-foreground/50 transition-all duration-300 hover:shadow-sm bg-card/50">
-        {nowPlaying.albumImageUrl && (
-          <div className="w-16 h-16 rounded shrink-0 overflow-hidden">
-            <Image
-              src={
-                nowPlaying.albumImageUrl ||
-                "/placeholder.svg?height=64&width=64&query=album-art"
-              }
-              alt="Album Art"
-              className="w-full h-full object-cover"
-              width={15}
-              height={15}
-            />
-          </div>
-        )}
-
-        <div className="flex-1 flex flex-col justify-between min-w-0">
-          <div className="space-y-1">
-            <div className="text-sm font-medium truncate">
-              {nowPlaying.title}
-            </div>
-            <div className="text-xs text-muted-foreground truncate">
-              {nowPlaying.artist}
-            </div>
-          </div>
-
-          {playerState === "PLAY" || playerState === "PAUSE" ? (
-            <div className="text-xs text-muted-foreground">
-              {pad(minutesPlayed)}:{pad(secondsPlayed)} / {pad(minutesTotal)}:
-              {pad(secondsTotal)}
-            </div>
-          ) : null}
-        </div>
-
-        <div className="flex items-center justify-center w-8 h-8 shrink-0">
-          {playerState === "PLAY" ? (
-            <div className="flex gap-0.5 items-end h-4">
-              {[1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="w-1 bg-foreground rounded-full animate-pulse"
-                  style={{
-                    height: `${40 + i * 10}%`,
-                    animationDelay: `${i * 0.1}s`,
-                  }}
+    <>
+      {playerState !== "OFFLINE" && (
+        <a
+          href={nowPlaying.songUrl || "#"}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group block mt-8"
+        >
+          <div className="flex gap-4 p-4 items-center rounded-lg border border-border hover:border-muted-foreground/50 transition-all duration-300 hover:shadow-sm bg-card/50">
+            {nowPlaying.albumImageUrl && (
+              <div className="w-16 h-16 rounded shrink-0 overflow-hidden">
+                <Image
+                  src={
+                    nowPlaying.albumImageUrl ||
+                    "/placeholder.svg?height=64&width=64&query=album-art"
+                  }
+                  alt="Album Art"
+                  className="w-full h-full object-cover"
+                  width={15}
+                  height={15}
                 />
-              ))}
+              </div>
+            )}
+
+            <div className="flex-1 flex flex-col justify-between min-w-0">
+              <div className="space-y-1">
+                <div className="text-sm font-medium truncate">
+                  {nowPlaying.title}
+                </div>
+                <div className="text-xs text-muted-foreground truncate">
+                  {nowPlaying.artist}
+                </div>
+              </div>
+
+              {playerState === "PLAY" || playerState === "PAUSE" ? (
+                <div className="text-xs text-muted-foreground">
+                  {pad(minutesPlayed)}:{pad(secondsPlayed)} /{" "}
+                  {pad(minutesTotal)}:{pad(secondsTotal)}
+                </div>
+              ) : null}
             </div>
-          ) : playerState === "PAUSE" ? (
-            <span className="text-s">⏸</span>
-          ) : playerState === "OFFLINE" ? (
-            <span className="text-s">🎵</span>
-          ) : (
-            <span className="text-s">❌</span>
-          )}
-        </div>
-      </div>
-    </a>
+
+            <div className="flex items-center justify-center w-8 h-8 shrink-0">
+              {playerState === "PLAY" ? (
+                <div className="flex gap-0.5 items-end h-4">
+                  {[1, 2, 3].map((i) => (
+                    <div
+                      key={i}
+                      className="w-1 bg-foreground rounded-full animate-pulse"
+                      style={{
+                        height: `${40 + i * 10}%`,
+                        animationDelay: `${i * 0.1}s`,
+                      }}
+                    />
+                  ))}
+                </div>
+              ) : playerState === "PAUSE" ? (
+                <span className="text-s">⏸</span>
+              ) : (
+                <span className="text-s">❌</span>
+              )}
+            </div>
+          </div>
+        </a>
+      )}
+    </>
   );
 }
