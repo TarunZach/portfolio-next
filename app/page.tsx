@@ -12,7 +12,7 @@ export default function Home() {
   const [isDark, setIsDark] = useState(true);
   const [activeSection, setActiveSection] = useState("");
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [available, setAvailable] = useState(false);
+  const [available, setAvailable] = useState(true);
   const sectionsRef = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
