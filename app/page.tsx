@@ -96,7 +96,11 @@ export default function Home() {
 
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                    <div
+                      className={`w-2 h-2 ${
+                        available ? "bg-green-500" : "bg-red-500"
+                      } rounded-full animate-pulse`}
+                    ></div>
                     {available ? "Available" : "Not Available"} for work
                   </div>
                   <div>Berlin, Germany</div>
