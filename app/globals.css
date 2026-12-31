@@ -220,6 +220,7 @@ details p { margin-top: -.1em; }
   details:not([open])::details-content { transition-behavior: allow-discrete; }
   details[open]::details-content { grid-template-rows: 1fr; opacity: 1; }
   .project-description { min-height: 0; overflow: clip; }
+  details:not([open]) .project-description { interactivity: inert; }
   .project-link:focus-visible { outline-offset: -2px; }
 }
 .email { width: fit-content; font-size: clamp(21px, 2.1vw, 47px); letter-spacing: -.048em; gap: .26em; }
