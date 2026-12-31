@@ -1,29 +1,17 @@
-import type React from "react";
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
-const geist = Geist({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-geist",
-});
-
 export const metadata: Metadata = {
-  title: "Tarun Zacharias Akkarakalam - Full Stack Developer",
-  description:
-    "Full-stack developer from Berlin specializing in React, Next.js, and Node.js. Currently pursuing MSc in Software Engineering.",
-  generator: "Nextjs",
+  title: "Tarun Zacharias — Full-stack Developer",
+  description: "Tarun Zacharias Akkarakalam, a full-stack developer based in Berlin. Explore my tech stack, experience and selected projects.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+    <html lang="en" data-scroll-behavior="smooth" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
